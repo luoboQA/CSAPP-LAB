@@ -99,7 +99,6 @@ ec 17 40 00 00 00 00 00  /* c3执行时 会pop 这个 touch2 */  /* 第一次ret
 
 大意是：ret两次，第一次到栈底去执行 传参数rdi， 然后再ret，这样我们就可以将cookie带到touch中了，并且成功进入，一切都十分顺利，并成功进入了validate，正当我准备迎接pass的时候，不幸的是：得到的是segmentation fault，并且可以看出我们是成功进入了touch2的且cookie是正确的，**那么说明问题出在validate里面。**
 
-![image-20211227004040517](https://gitee.com/wzjia/picture/raw/master/image-20211227004040517.png)
 
 我搜了很多人的题解，说实话他们基本上和我错的一样....但是他们以前通过了。没办法，只有调试了：cgdb ./ctarget 
 
@@ -107,7 +106,7 @@ ec 17 40 00 00 00 00 00  /* c3执行时 会pop 这个 touch2 */  /* 第一次ret
 
 run -q < res-C-2.hex 之后一直nexti，最后我们的指针停在了这！，他的意思是这个%rsp这个地址是非法的 ，可是怎么就非法了呢？
 
-![image-20211227004537501](https://gitee.com/wzjia/picture/raw/master/image-20211227004537501.png)
+
 
 让我们来回忆我们什么时候改过rsp？？或者说这和4-1的rsp有什么不同？（因为4-1我们是成功了的）咦，好像从来没有改过啊？ 谁会改变rsp? 难道是ret?  啊，确实是它！下面是ret的本质：
 
@@ -142,7 +141,7 @@ ret == pop %rax      +     jmp %rax  即 **ret 等价于 (rax = *rsp++, jmp rax)
 
 如果我们继续像4-2那样，将string保存在 getbuf的栈中，**是会被覆盖的**，我尝试了别的博主的这种做法，错了，不过是因为segmentation fault，是和4-2一样的错误。 下面是这个被覆盖的提示，来自lab附带的pdf
 
-![image-20211227163215344](https://gitee.com/wzjia/picture/raw/master/image-20211227163215344.png)
+
 
 我想到了两种方案：
 
@@ -297,9 +296,5 @@ fa 18 40 00 00 00 00 00   /* 0x4018fa touch3 */
 
 我是自己写了一个脚本test.sh， 把答案放在每一个小test/hex里面，可以看到全部都通过了！
 
-![image-20211228163111152](https://gitee.com/wzjia/picture/raw/master/image-20211228163111152.png)
 
-
-
- [gitee 仓库](https://gitee.com/lin-xi-269/csapplab/tree/master/)
 

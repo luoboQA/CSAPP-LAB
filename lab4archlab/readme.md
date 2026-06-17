@@ -45,7 +45,7 @@ wget https://gitee.com/lin-xi-269/csapplab/raw/master/lab4archlab/archlab-handou
 
 最后是这样就成功了
 
-![image-20220108125913611](https://gitee.com/wzjia/picturetwo/raw/master/image-20220108125913611.png)
+
 
 ### PartA
 
@@ -59,9 +59,7 @@ make clean && make
 cd misc
 ```
 
-
-
-因为这个部分比较简单，我就不放代码了，如果你想参考可以去我的[仓库](https://gitee.com/lin-xi-269/csapplab/lab4archlab/archlab-handout/sim)看。我创建了一个文件夹sim/PartA，下面是我的测试方式。
+因为这个部分比较简单，我就不放代码了。我创建了一个文件夹sim/PartA，下面是我的测试方式。
 
 ```bash
  ./yas  ../PartA/sum.ys && ./yis  ../PartA/sum.yo
@@ -77,7 +75,6 @@ cd misc
 
 ​	下面是我的测试结果，通过了%rax就会是cba
 
-![image-20220108124815307](https://gitee.com/wzjia/picture/raw/master/image-20220108124815307.png)
 
 
 

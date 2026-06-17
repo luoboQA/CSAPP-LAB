@@ -88,9 +88,9 @@ make && gdb --args ./mdriver  -t ./traces/  -v
 #define freeNode(bp) del(bp);
 ```
 
-实现完一个显示链表就有80多分了，在对其mm_realloc进行一个优化就和首次extend_heap的大小修改为1<<6就可以得到90分了。另外我的链表采用的best_fit,具体可以参考我的代码：[mm.c](https://gitee.com/lin-xi-269/csapplab/blob/master/lab7malloclab/src/mm.c)我这份代码中规中矩的，**个人感觉没有特别厉害的优化了，优点就是比较简洁，注释也比较全面。不必处理链表插入删除的特殊情况，缺点就是分不够高（内存利用率不够高），只有90分。**另外我还实现了分离存储的版本，分数只有88分了，但是速度提升了10倍:[my_naive.c](https://gitee.com/lin-xi-269/csapplab/blob/master/lab7malloclab/grade/handin/my_naive.c)
+实现完一个显示链表就有80多分了，在对其mm_realloc进行一个优化就和首次extend_heap的大小修改为1<<6就可以得到90分了。另外我的链表采用的best_fit,具体可以参考我的代码：我这份代码中规中矩的，**个人感觉没有特别厉害的优化了，优点就是比较简洁，注释也比较全面。不必处理链表插入删除的特殊情况，缺点就是分不够高（内存利用率不够高），只有90分。**另外我还实现了分离存储的版本，分数只有88分了，但是速度提升了10倍
 
-事实上我的一系列分析过程都写在注释里了，如果你要参考的话，可以访问我的[仓库](https://gitee.com/lin-xi-269/csapplab/tree/master/lab7malloclab/grade/handin)查看。
+事实上我的一系列分析过程都写在注释里了
 
 ### 推荐
 
@@ -119,16 +119,12 @@ make && gdb --args ./mdriver  -t ./traces/  -v
 ```bash
 make &&  ./mdriver  -t ./traces/  -v 
 ```
-之后
-![](https://gitee.com/wzjia/picturetwo/raw/master/image-20220114154515702.png)
+
 
 ### extend
 
 另外我还实现了作业题9.17和9.18的代码，也是比较清楚的。具体可到仓库查看
 
-### 仓库
-
-[仓库](https://gitee.com/lin-xi-269/csapplab/tree/master/lab7malloclab)
 
 
 

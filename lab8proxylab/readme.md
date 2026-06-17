@@ -37,7 +37,7 @@ make && gdb --args ./mdriver  -t ./traces/  -v
 
 6. 小技巧，gcc -MM *.c 可以生成这个文件夹里所以.c文件的依赖关系，直接用Makefile的自动化配置有一个缺点：.o文件和.h文件没有依赖，我更新了.H文件make却显示全部是最新，所以我比较喜欢直接用gcc -MM。
 
-因为这个lab我分了不少文件，下文提及的文件，都会出现在这个仓库里：[lab8proxylab](https://gitee.com/lin-xi-269/csapplab/tree/master/lab8proxylab) 并且这个仓库还提供了我写的11、12的章的家庭作业的参考。
+因为这个lab我分了不少文件，下文提及的文件，都会出现在这个仓库里并且这个仓库还提供了我写的11、12的章的家庭作业的参考。
 
 ### Proxylab具体需要做什么？
 
@@ -119,9 +119,7 @@ struct Request {
 
 thread_run：线程池处理模型：首先先创建INIT_THREAD_N个线程，然后再维护一个adjust_threads用于调整线程的数量即可。这里比较难的是：**如何在需求线程时保证完整性**，因为我们知道sem_wai()是一个取消点，并且我们的线程只要第一次sem_wait成功之后，那么就不应该被需求了，所以我在sbuf_remove，即**第一次P成功后设置了不可以被取消**，并在close之后恢复可取消，这样就能保证执行的完整性了。
 
-![image-20220120181137895](https://gitee.com/wzjia/picturetwo/raw/master/image-20220120181137895.png)
 
-![image-20220120181220734](https://gitee.com/wzjia/picture/raw/master/image-20220120181220734.png)
 
 cache：和lab5的cache实现没有太大的区别，只是没有映射了，而是直接匹配key。cache需要size的原因是因为csapp限制了cache的大小为MAX_CACHE_SIZE， 所以我们在存储的时候要对此做出要求。（当然在这个脚本中，不限制也是可以通过的）t就是LRU的标志，初始化为0，然后访存后就被赋为clock()，程序执行时间。
 
@@ -151,13 +149,6 @@ typedef struct Cache_S{
 
 wr：一个稍微做了些改动的读者-写者锁，改动是：让读者不会被写者阻挡死，保证了读者的优先级。具体可以参考wr.c
 
-
-
-### 结果
-
-
-
-![image-20220120182328407](https://gitee.com/wzjia/picture/raw/master/image-20220120182328407.png)
 
 
 

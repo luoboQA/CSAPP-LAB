@@ -1,11 +1,7 @@
-
-
 1. 如何测试自己做的怎么样？
 
    1. datalab-handout/bits.c 我们只需要按照里面注释的要求进行修改每一个函数即可。
    2. 通过make && ./btest 就可以看到自己的分数， （一定要记得make！！）
-
-   ![image-20211223153208421](https://gitee.com/wzjia/picture/raw/master/OSimg/image-20211223153208421.png)
 
 这个lab的大部分要求：（具体还是参考每一个函数之前的注释）
 
